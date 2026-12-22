@@ -60,11 +60,10 @@ async fn main() -> Result<()> {
             .map_err(|err| anyhow::anyhow!("{err}"))?;
     } else {
         tracing::info!("codecov-rust-mcp starting (stdio)");
-        let service = CodecovMcp
+        CodecovMcp
             .serve(stdio())
             .await
-            .map_err(|err| anyhow::anyhow!("{err}"))?;
-        service
+            .map_err(|err| anyhow::anyhow!("{err}"))?
             .waiting()
             .await
             .map_err(|err| anyhow::anyhow!("{err}"))?;
